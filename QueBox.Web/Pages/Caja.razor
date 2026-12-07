@@ -253,7 +253,7 @@
         // Recargar el gráfico si las dimensiones cambian
         data.Clear();
         await Create_surfaceX();
-        Create_surfaceY();
+        await Create_surfaceY();
         Create_surfaceZ();
 
         StateHasChanged();
@@ -280,8 +280,8 @@
 
         // --- RECARGA GRÁFICO ---
         data.Clear();
-        await Create_surfaceX(); 
-        Create_surfaceY();
+        await Create_surfaceX();
+        await Create_surfaceY();
         Create_surfaceZ();
         // -----------------------
 
@@ -319,8 +319,8 @@
 
             // --- RECARGA GRÁFICO ---
             data.Clear();
-            await Create_surfaceX(); 
-            Create_surfaceY();
+            await Create_surfaceX();
+            await Create_surfaceY();
             Create_surfaceZ();
             // -----------------------
         }
@@ -345,18 +345,18 @@
 
         // Capa 1
         Surface mySurfaceXOne = new Surface
-            {
-                X = x_1,
-                Y = y,
-                Z = z,
-                SurfaceColor = x_1,
-                ColorScale = new object[]
+        {
+            X = x_1,
+            Y = y,
+            Z = z,
+            SurfaceColor = x_1,
+            ColorScale = new object[]
                 {
            new object[] { 0, "#3E2723" },  // Café muy oscuro
                         new object[] { 1, "#5D4037" }   // Café oscuro
                  },
-                ShowScale = false
-            };
+            ShowScale = false
+        };
 
         data.Add(mySurfaceXOne);
 
@@ -401,12 +401,22 @@
                         // Aquí, 'filas' contendrá el número de filas y 'columnas' el número de columnas.
                         // En tu caso de Plotly, ambas deberían ser 128.
 
-                        float margin_x = editingDiseno.Largo / 3;
-                        float margin_y = editingDiseno.Largo / 3;
+
+                        float margin_x = editingDiseno.Ancho / 3;
+                        float margin_y = editingDiseno.Alto / 3;
+
+                        float lim_x = margin_x * 2;
+                        float lim_y = margin_y * 2;
+
+                        // Posicion de la imagen
+
+                        float position_x = (imagenDecorativa.Ancho < lim_x) ? imagenDecorativa.Ancho : lim_x;
+                        float position_y = (imagenDecorativa.Alto < lim_y) ? imagenDecorativa.Alto : lim_y;
 
 
-                        List<object> yCoordsImg = Mathy.LinspaceList(0, editingDiseno.Ancho, filas);
-                        List<object> zCoordsImg = Mathy.LinspaceList(0, editingDiseno.Alto, columnas);
+
+                        List<object> yCoordsImg = Mathy.LinspaceList(position_x, position_x + margin_x, filas);
+                        List<object> zCoordsImg = Mathy.LinspaceList(position_y, position_y + margin_y, columnas);
 
                         Tuple<List<object>, List<object>> meshImg = Mathy.CreateMeshGrid(yCoordsImg, zCoordsImg);
 
@@ -415,7 +425,7 @@
                         List<object> zImg = meshImg.Item2;
 
 
-                        List<object> x_1Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, editingDiseno.Largo);
+                        List<object> x_1Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, editingDiseno.Largo + editingDiseno.Largo / 2000);
 
                         Surface mySurfaceImage = new Surface
                         {
@@ -434,18 +444,18 @@
         }
         // Capa 3
         Surface mySurfaceXZero = new Surface
-            {
-                X = x_0,
-                Y = y,
-                Z = z,
-                SurfaceColor = x_1,
-                ColorScale = new object[]
+        {
+            X = x_0,
+            Y = y,
+            Z = z,
+            SurfaceColor = x_1,
+            ColorScale = new object[]
                 {
            new object[] { 0, "#3E2723" },  // Café muy oscuro
                         new object[] { 1, "#5D4037" }   // Café oscuro
                  },
-                ShowScale = false
-            };
+            ShowScale = false
+        };
 
         data.Add(mySurfaceXZero);
 
@@ -490,12 +500,21 @@
                         // Aquí, 'filas' contendrá el número de filas y 'columnas' el número de columnas.
                         // En tu caso de Plotly, ambas deberían ser 128.
 
-                        float margin_x = editingDiseno.Largo / 3;
-                        float margin_y = editingDiseno.Largo / 3;
+                        float margin_x = editingDiseno.Ancho / 3;
+                        float margin_y = editingDiseno.Alto / 3;
+
+                        float lim_x = margin_x * 2;
+                        float lim_y = margin_y * 2;
+
+                        // Posicion de la imagen
+
+                        float position_x = (imagenDecorativa.Ancho < lim_x) ? imagenDecorativa.Ancho : lim_x;
+                        float position_y = (imagenDecorativa.Alto < lim_y) ? imagenDecorativa.Alto : lim_y;
 
 
-                        List<object> yCoordsImg = Mathy.LinspaceList(0, editingDiseno.Ancho, filas);
-                        List<object> zCoordsImg = Mathy.LinspaceList(0, editingDiseno.Alto, columnas);
+                        List<object> yCoordsImg = Mathy.LinspaceList(position_x, position_x + margin_x, filas);
+                        List<object> zCoordsImg = Mathy.LinspaceList(position_y, position_y + margin_y, columnas);
+
 
                         Tuple<List<object>, List<object>> meshImg = Mathy.CreateMeshGrid(yCoordsImg, zCoordsImg);
 
@@ -504,7 +523,7 @@
                         List<object> zImg = meshImg.Item2;
 
 
-                        List<object> x_0Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, 0);
+                        List<object> x_0Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, 0 - editingDiseno.Largo / 2000);
 
                         Surface mySurfaceImage = new Surface
                         {
@@ -596,12 +615,22 @@
                         // Aquí, 'filas' contendrá el número de filas y 'columnas' el número de columnas.
                         // En tu caso de Plotly, ambas deberían ser 128.
 
+
                         float margin_x = editingDiseno.Largo / 3;
-                        float margin_y = editingDiseno.Largo / 3;
+                        float margin_y = editingDiseno.Alto / 3;
+
+                        float lim_x = margin_x * 2;
+                        float lim_y = margin_y * 2;
+
+                        // Posicion de la imagen
+
+                        float position_x = (imagenDecorativa.Ancho < lim_x) ? imagenDecorativa.Ancho : lim_x;
+                        float position_y = (imagenDecorativa.Alto < lim_y) ? imagenDecorativa.Alto : lim_y;
 
 
-                        List<object> xCoordsImg = Mathy.LinspaceList(0, editingDiseno.Largo, filas);
-                        List<object> zCoordsImg = Mathy.LinspaceList(0, editingDiseno.Alto, columnas);
+                        List<object> xCoordsImg = Mathy.LinspaceList(position_x, position_x + margin_x, filas);
+                        List<object> zCoordsImg = Mathy.LinspaceList(position_y, position_y + margin_y, columnas);
+
 
                         Tuple<List<object>, List<object>> meshImg = Mathy.CreateMeshGrid(xCoordsImg, zCoordsImg);
 
@@ -610,7 +639,7 @@
                         List<object> zImg = meshImg.Item2;
 
 
-                        List<object> y_1Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, editingDiseno.Ancho);
+                        List<object> y_1Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, editingDiseno.Ancho + editingDiseno.Ancho / 2000);
 
                         Surface mySurfaceImage = new Surface
                         {
@@ -686,12 +715,21 @@
                         // Aquí, 'filas' contendrá el número de filas y 'columnas' el número de columnas.
                         // En tu caso de Plotly, ambas deberían ser 128.
 
+
                         float margin_x = editingDiseno.Largo / 3;
-                        float margin_y = editingDiseno.Largo / 3;
+                        float margin_y = editingDiseno.Alto / 3;
+
+                        float lim_x = margin_x * 2;
+                        float lim_y = margin_y * 2;
+
+                        // Posicion de la imagen
+
+                        float position_x = (imagenDecorativa.Ancho < lim_x) ? imagenDecorativa.Ancho : lim_x;
+                        float position_y = (imagenDecorativa.Alto < lim_y) ? imagenDecorativa.Alto : lim_y;
 
 
-                        List<object> xCoordsImg = Mathy.LinspaceList(0, editingDiseno.Largo, filas);
-                        List<object> zCoordsImg = Mathy.LinspaceList(0, editingDiseno.Alto, columnas);
+                        List<object> xCoordsImg = Mathy.LinspaceList(position_x, position_x + margin_x, filas);
+                        List<object> zCoordsImg = Mathy.LinspaceList(position_y, position_y + margin_y, columnas);
 
                         Tuple<List<object>, List<object>> meshImg = Mathy.CreateMeshGrid(xCoordsImg, zCoordsImg);
 
@@ -700,7 +738,7 @@
                         List<object> zImg = meshImg.Item2;
 
 
-                        List<object> y_0Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, 0);
+                        List<object> y_0Img = Mathy.CreateAsymetricListOfListOfValCapacity(filas, columnas, 0 - editingDiseno.Ancho / 2000);
 
                         Surface mySurfaceImage = new Surface
                         {
